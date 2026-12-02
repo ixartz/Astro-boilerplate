@@ -26,7 +26,7 @@ export const resume = {
   // The only public way to reach me. No email address or phone number.
   linkedin: 'https://linkedin.com/in/dmhalejr',
   summary:
-    'Senior engineer with 10+ years building production software, including healthcare SaaS and clinical data platforms. Builds agentic workflows with Strands Agents and Amazon Bedrock, using retrieval-augmented generation (RAG) to ground model responses in healthcare data. Leads architecture, integrations, and delivery across distributed teams.',
+    'Senior engineer with 14 years in software, 9+ building production software, including healthcare SaaS and clinical data platforms. Builds agentic workflows with Strands Agents and Amazon Bedrock, using retrieval-augmented generation (RAG) to ground model responses in healthcare data. Leads architecture, integrations, and delivery across distributed teams.',
   skills: [
     {
       label: 'Agentic AI',
@@ -133,6 +133,15 @@ export const resume = {
       end: 'Feb 2020',
       bullets: [
         'Built a shared test automation monorepo, a Python and Kibana migration dashboard, and Puppeteer and Lighthouse audit tooling.',
+      ],
+    },
+    {
+      company: 'LifeWay Christian Resources',
+      title: 'Full Stack Developer',
+      start: 'Jul 2017',
+      end: 'Feb 2019',
+      bullets: [
+        'Built SmallGroup.com features with Java Play, React/Redux, and React Native, plus a Python ETL pipeline for a data migration.',
       ],
     },
   ] satisfies ResumeRole[],
