@@ -6,6 +6,7 @@
  * the Netlify functions in netlify/functions/shop-*.mjs, not by this page.
  */
 import catalog from '@/data/firesale-shop.json';
+import Base from '@/templates/Base.astro';
 
 const items = catalog.items;
 const bundles = catalog.bundles;
@@ -16,17 +17,9 @@ const listings = [
 ];
 ---
 
-<html lang='en'>
-  <head>
-    <meta charset='UTF-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <meta name='robots' content='noindex, nofollow' />
-    <title>Firesale · games for sale</title>
-    <meta name='theme-color' content='#0b1220' />
-    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
-  </head>
-  <body class='min-h-screen bg-storm-950 text-ink antialiased'>
-    <main class='mx-auto max-w-5xl px-4 py-10'>
+<Base head={{ title: 'Firesale · buy my stuff', description: 'Games and more from my own collection, sold through PayPal.' }}>
+  <meta slot='head' name='robots' content='noindex, nofollow' />
+    <section class='mx-auto max-w-5xl px-4 py-10 sm:px-6'>
       <header class='mb-8'>
         <h1 class='text-3xl font-bold'>Fire<span class='text-bolt'>sale</span></h1>
         <p class='mt-2 max-w-2xl text-mist'>
@@ -86,7 +79,7 @@ const listings = [
           </ul>
         </section>
       )}
-    </main>
+    </section>
 
     <dialog id='checkout' class='w-[min(92vw,420px)] rounded-lg bg-storm-900 p-5 text-ink backdrop:bg-black/70'>
       <h2 id='co-title' class='font-semibold'></h2>
@@ -96,7 +89,7 @@ const listings = [
       <button id='co-close' class='mt-4 text-sm text-mist underline'>Close</button>
     </dialog>
 
-    <script is:inline define:vars={{ listings }}>
+    <script is:inline data-astro-rerun define:vars={{ listings }}>
       const bySku = Object.fromEntries(listings.map((l) => [l.sku, l]));
       const dlg = document.getElementById('checkout');
       const msg = document.getElementById('co-msg');
@@ -184,7 +177,7 @@ const listings = [
       dlg.addEventListener('close', release);            // closed the window without paying
       window.addEventListener('pagehide', release);      // left the page without paying
       refreshStatus();
-      setInterval(refreshStatus, 30000);
+      clearInterval(window.__firesaleTimer);
+      window.__firesaleTimer = setInterval(() => { if (document.getElementById('checkout')) refreshStatus(); else clearInterval(window.__firesaleTimer); }, 30000);
     </script>
-  </body>
-</html>
+</Base>
