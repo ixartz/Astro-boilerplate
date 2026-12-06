@@ -122,15 +122,20 @@ const listings = [
       }
 
       let sdk;
+      async function clientId() {
+        if (paypalClientId) return paypalClientId;
+        try { return (await (await fetch('/api/shop/config', { cache: 'no-store' })).json()).paypalClientId || ''; }
+        catch (e) { return ''; }
+      }
       function loadPaypal() {
-        if (!paypalClientId) return Promise.reject(new Error('Checkout opens soon.'));
-        sdk ||= new Promise((resolve, reject) => {
+        sdk ||= clientId().then((id) => id ? new Promise((resolve, reject) => {
           const s = document.createElement('script');
-          s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(paypalClientId) + '&currency=USD&intent=capture&components=buttons';
+          s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(id) + '&currency=USD&intent=capture&components=buttons';
           s.onload = () => resolve(window.paypal);
           s.onerror = () => reject(new Error('Could not load PayPal. Check your connection or ad blocker.'));
           document.head.appendChild(s);
-        });
+        }) : Promise.reject(new Error('Checkout opens soon.')));
+        sdk.catch(() => { sdk = null; });   // allow a retry
         return sdk;
       }
 
