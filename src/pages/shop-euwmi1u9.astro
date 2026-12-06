@@ -11,6 +11,7 @@ import Base from '@/templates/Base.astro';
 const items = catalog.items;
 const bundles = catalog.bundles;
 const money = (n: number) => `$${Number(n).toFixed(2)}`;
+const seller = (catalog as any).seller || {};
 const listings = [
   ...items.map((i) => ({ sku: i.sku, title: `${i.title}${i.platform ? ` (${i.platform})` : ''}`, price: i.price, shipping: i.shipping })),
   ...bundles.map((b) => ({ sku: b.sku, title: `Bundle: ${b.title}`, price: b.price, shipping: b.shipping })),
@@ -29,6 +30,10 @@ const listings = [
         </p>
       </header>
 
+      <p class='mb-8 text-sm text-mist'>
+        Sold by <a href={seller.about || '/about'} class='underline hover:text-bolt'>{seller.name || 'David Hale'}</a>, the person behind this site. Everything here is from my own shelves.
+      </p>
+
       {listings.length === 0 && <p class='text-mist'>Nothing for sale right now. Check back soon.</p>}
 
       {items.length > 0 && (
@@ -40,10 +45,14 @@ const listings = [
                 {i.photo && <img src={`/shop-img/${i.photo}`} alt={`Photo of ${i.title}`} loading='lazy' class='mb-3 aspect-square w-full rounded object-cover' />}
                 <h3 class='font-semibold leading-snug'>{i.title}</h3>
                 <p class='text-sm text-mist'>{i.platform} · {i.condition}</p>
+                {(i as any).note && <p class='mt-1 text-sm'>{(i as any).note}</p>}
                 <div class='mt-auto flex items-end justify-between pt-4'>
                   <div>
                     <div class='text-2xl font-bold text-bolt'>{money(i.price)}</div>
                     <div class='text-xs text-mist'>+ {money(i.shipping)} postage</div>
+                    {i.marketValue && i.marketValue > i.price && (
+                      <div class='text-xs text-mist'>Market ~{money(Math.round(i.marketValue))} ({(i as any).marketSource || 'PriceCharting'})</div>
+                    )}
                   </div>
                   <button class='buy rounded bg-bolt px-4 py-2 font-semibold text-storm-950 disabled:opacity-40' data-sku={i.sku}>Buy</button>
                 </div>
@@ -79,6 +88,21 @@ const listings = [
           </ul>
         </section>
       )}
+      <section id='recently-sold' class='mb-12 hidden'>
+        <h2 class='mb-3 text-xl font-semibold'>Recently sold</h2>
+        <ul id='recent-list' class='space-y-1 text-sm text-mist'></ul>
+      </section>
+
+      <section class='mb-4 rounded-lg bg-storm-900 p-5 text-sm'>
+        <h2 class='mb-3 text-lg font-semibold'>How it works</h2>
+        <ul class='list-disc space-y-1 pl-5 text-mist'>
+          <li>Pay with PayPal (card or PayPal balance). You're covered by PayPal's buyer protection.</li>
+          <li>Postage is added at checkout, based on weight ({catalog.postageMethod}).</li>
+          <li>Ships within {seller.shipsWithin || '2 business days'}, with tracking. US addresses only.</li>
+          <li>{seller.returns}</li>
+          {seller.email && <li>Questions? Email <a href={`mailto:${seller.email}`} class='underline hover:text-bolt'>{seller.email}</a>.</li>}
+        </ul>
+      </section>
     </section>
 
     <dialog id='checkout' class='w-[min(92vw,420px)] rounded-lg bg-storm-900 p-5 text-ink backdrop:bg-black/70'>
@@ -110,6 +134,14 @@ const listings = [
             state.textContent = held ? 'Someone is checking out with this right now.' : '';
             el.classList.toggle('opacity-50', sold);
           });
+          const recent = s.recent || [];
+          const box = document.getElementById('recently-sold');
+          if (box) {
+            box.classList.toggle('hidden', recent.length === 0);
+            document.getElementById('recent-list').innerHTML = recent.map((r) =>
+              '<li>' + String(r.title).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]) +
+              ' · ' + fmt(r.price) + ' · ' + r.at + '</li>').join('');
+          }
         } catch (e) { /* page still works; the server refuses sold items anyway */ }
       }
 

@@ -51,11 +51,16 @@ export function orderBody(listing) {
 
 /** Status the page uses to hide sold items and show "someone's checking out". */
 export async function status({ store, now }) {
-  const sold = await store.keys('sold/');
+  const soldEntries = await store.entries('sold/');
+  const sold = soldEntries.map(([k]) => k);
   const holds = await store.entries('hold/');
   return {
     sold: sold.map(k => k.slice(5)),
     held: holds.filter(([, h]) => h && h.until > now()).map(([k]) => k.slice(5)),
+    // Public "recently sold" list: title, price and date only.
+    recent: soldEntries.map(([, v]) => v).filter(Boolean)
+      .sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 8)
+      .map(v => ({ title: v.title, price: v.amount, at: String(v.at).slice(0, 10) })),
   };
 }
 

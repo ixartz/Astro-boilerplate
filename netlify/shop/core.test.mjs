@@ -71,7 +71,10 @@ test('capture: verified, recorded once, item hidden, David alerted with the addr
   const { body } = await createOrder({ sku: 'i_aaaaaaaaaaaa', catalog, store, paypal, now });
   const r = await captureOrder({ orderId: body.id, catalog, store, paypal, notify: async (t) => alerts.push(t), now });
   assert.equal(r.status, 200);
-  assert.deepEqual((await status({ store, now })).sold, ['i_aaaaaaaaaaaa']);
+  const st = await status({ store, now });
+  assert.deepEqual(st.sold, ['i_aaaaaaaaaaaa']);
+  assert.deepEqual(st.recent, [{ title: 'Metroid Prime Remastered (Nintendo Switch)', price: 28, at: new Date(now()).toISOString().slice(0, 10) }]);
+  assert.ok(!JSON.stringify(st).includes('ORDER'));
   assert.match(alerts[0], /SOLD/);
   assert.match(alerts[0], /1 Main St/);
   assert.match(alerts[0], /\$34\.00/);
