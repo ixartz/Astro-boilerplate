@@ -86,8 +86,8 @@ export async function telegram(text) {
 }
 
 export function syncSecretOk(req) {
-  const want = env('SHOP_SYNC_SECRET');
-  const got = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
+  const want = env('SHOP_SYNC_SECRET').trim();          // tolerate a pasted space/newline
+  const got = (req.headers.get('authorization') || '').replace(/^Bearer /, '').trim();
   if (!want || got.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ got.charCodeAt(i);

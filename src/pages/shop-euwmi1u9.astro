@@ -7,7 +7,6 @@
  */
 import catalog from '@/data/firesale-shop.json';
 
-const paypalClientId = import.meta.env.PUBLIC_PAYPAL_CLIENT_ID || '';
 const items = catalog.items;
 const bundles = catalog.bundles;
 const money = (n: number) => `$${Number(n).toFixed(2)}`;
@@ -97,7 +96,7 @@ const listings = [
       <button id='co-close' class='mt-4 text-sm text-mist underline'>Close</button>
     </dialog>
 
-    <script is:inline define:vars={{ paypalClientId, listings }}>
+    <script is:inline define:vars={{ listings }}>
       const bySku = Object.fromEntries(listings.map((l) => [l.sku, l]));
       const dlg = document.getElementById('checkout');
       const msg = document.getElementById('co-msg');
@@ -132,7 +131,6 @@ const listings = [
         setTimeout(refreshStatus, 800);
       }
       async function clientId() {
-        if (paypalClientId) return paypalClientId;
         try { return (await (await fetch('/api/shop/config', { cache: 'no-store' })).json()).paypalClientId || ''; }
         catch (e) { return ''; }
       }
