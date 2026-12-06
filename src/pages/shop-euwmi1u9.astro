@@ -25,8 +25,8 @@ const listings = [
         <h1 class='text-3xl font-bold'>Fire<span class='text-bolt'>sale</span></h1>
         <p class='mt-2 max-w-2xl text-mist'>
           Games and more from my own collection. Checkout is through PayPal, so you're covered by its
-          buyer protection. Postage ({catalog.postageMethod}) is added at checkout and everything ships
-          with tracking within two business days. US addresses only.
+          buyer protection. Postage is added at checkout ({catalog.postageMethod.replace(' (estimated by weight)', '')},
+          estimated by weight) and everything ships with tracking within two business days. US addresses only.
         </p>
       </header>
 
@@ -97,7 +97,7 @@ const listings = [
         <h2 class='mb-3 text-lg font-semibold'>How it works</h2>
         <ul class='list-disc space-y-1 pl-5 text-mist'>
           <li>Pay with PayPal (card or PayPal balance). You're covered by PayPal's buyer protection.</li>
-          <li>Postage is added at checkout, based on weight ({catalog.postageMethod}).</li>
+          <li>Postage is added at checkout: {catalog.postageMethod.replace(' (estimated by weight)', '')}, estimated from the package weight.</li>
           <li>Ships within {seller.shipsWithin || '2 business days'}, with tracking. US addresses only.</li>
           <li>{seller.returns}</li>
           {seller.email && <li>Questions? Email <a href={`mailto:${seller.email}`} class='underline hover:text-bolt'>{seller.email}</a>.</li>}
