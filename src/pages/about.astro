@@ -1,5 +1,5 @@
 ---
-import type { IFrontmatter } from 'astro-boilerplate-components';
+import type { IFrontmatter, MarkdownInstance } from 'astro-boilerplate-components';
 
 import { PostList } from '@/partials/PostList';
 import { ProjectList } from '@/partials/ProjectList';
@@ -12,7 +12,7 @@ const title = `About - ${AppConfig.site_name}`;
 const description =
   'Who David Hale is, how a QA engineer ended up building AI agents for healthcare, and the values behind the work.';
 
-const allPosts = await Astro.glob<IFrontmatter>('./blog/*.md');
+const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true })) as MarkdownInstance<IFrontmatter>[];
 const recentPosts = sortByDate(allPosts).slice(0, 3);
 
 const story = [
