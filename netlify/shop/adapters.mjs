@@ -55,6 +55,12 @@ async function pp(method, path, body, { requestId } = {}) {
   return { ok: r.ok, status: r.status, json: j };
 }
 
+/** Logs in to PayPal and nothing else: proves the keys work without creating an order. */
+export async function paypalCheck() {
+  await paypalToken();
+  return { paypalEnv: env('PAYPAL_ENV') === 'live' ? 'live' : 'sandbox', auth: 'ok' };
+}
+
 export const paypal = {
   async createOrder(body) {
     const r = await pp('POST', '/v2/checkout/orders', body);
