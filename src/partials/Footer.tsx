@@ -13,6 +13,14 @@ const Footer = () => (
     <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <p>
         © {new Date().getFullYear()} {AppConfig.author}
+        {/* Discreet link to the Firesale shop (the page itself is noindex). */}
+        <a
+          href="/shop-euwmi1u9"
+          rel="nofollow"
+          className="ml-3 text-xs text-mist/50 transition-colors hover:text-bolt"
+        >
+          buy my stuff
+        </a>
       </p>
       <ul className="flex gap-6">
         {links.map((link) => (

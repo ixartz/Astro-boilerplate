@@ -1,6 +1,6 @@
 [build]
   publish = "dist"
-  command = "npm run build"
+  command = "npm run build && node scripts/netlify-headers.mjs"  # CSP per deploy context
 
 [build.environment]
   NODE_VERSION = "22"
@@ -13,4 +13,10 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+    # Content-Security-Policy is written per deploy context by scripts/netlify-headers.mjs
+
+# Firesale shop page and its API: keep them out of search engines.
+[[headers]]
+  for = "/shop-*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

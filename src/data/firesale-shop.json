@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-06T19:33:15.673Z",
+  "currency": "USD",
+  "postageMethod": "USPS Ground Advantage (estimated by weight)",
+  "seller": {
+    "name": "David Hale",
+    "about": "/about",
+    "email": null,
+    "returns": "All sales are final.",
+    "shipsWithin": "2 business days"
+  },
+  "items": [
+    {
+      "sku": "i_4bbc22a960e4",
+      "kind": "game",
+      "title": "Super Mario 3D All-Stars",
+      "platform": "Nintendo Switch",
+      "condition": "Complete in box",
+      "price": 66,
+      "marketValue": 72.98,
+      "marketSource": "PriceCharting",
+      "note": "",
+      "photo": null,
+      "weightOz": 8,
+      "shipping": 6
+    }
+  ],
+  "bundles": []
+}

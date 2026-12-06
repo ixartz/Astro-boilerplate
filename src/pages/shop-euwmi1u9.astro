@@ -1,0 +1,191 @@
+---
+/**
+ * Firesale shop. Unlisted on purpose: not linked anywhere, left out of the
+ * sitemap, and marked noindex. Items come from src/data/firesale-shop.json,
+ * which Firesale (on David's Mac) writes and publishes. Prices are enforced by
+ * the Netlify functions in netlify/functions/shop-*.mjs, not by this page.
+ */
+import catalog from '@/data/firesale-shop.json';
+import Base from '@/templates/Base.astro';
+
+const items = catalog.items;
+const bundles = catalog.bundles;
+const money = (n: number) => `$${Number(n).toFixed(2)}`;
+const seller = (catalog as any).seller || {};
+const listings = [
+  ...items.map((i) => ({ sku: i.sku, title: `${i.title}${i.platform ? ` (${i.platform})` : ''}`, price: i.price, shipping: i.shipping })),
+  ...bundles.map((b) => ({ sku: b.sku, title: `Bundle: ${b.title}`, price: b.price, shipping: b.shipping })),
+];
+---
+
+<Base head={{ title: 'Firesale · buy my stuff', description: 'Games and more from my own collection, sold through PayPal.' }}>
+  <meta slot='head' name='robots' content='noindex, nofollow' />
+    <section class='mx-auto max-w-5xl px-4 py-10 sm:px-6'>
+      <header class='mb-8'>
+        <h1 class='text-3xl font-bold'>Fire<span class='text-bolt'>sale</span></h1>
+        <p class='mt-2 max-w-2xl text-mist'>
+          Games and more from my own shelves. Pay with PayPal, and postage is added at checkout. Ships with
+          tracking within 2 business days, US only. {seller.returns || 'All sales are final.'}
+        </p>
+      </header>
+
+      <p class='mb-8 text-sm text-mist'>
+        Sold by <a href={seller.about || '/about'} class='underline hover:text-bolt'>{seller.name || 'David Hale'}</a>, the person behind this site.
+      </p>
+
+      {listings.length === 0 && <p class='text-mist'>Nothing for sale right now. Check back soon.</p>}
+
+      {items.length > 0 && (
+        <section class='mb-12'>
+          <h2 class='mb-4 text-xl font-semibold'>Games</h2>
+          <ul class='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+            {items.map((i) => (
+              <li class='listing flex flex-col rounded-lg bg-storm-900 p-4' data-sku={i.sku}>
+                {i.photo && <img src={`/shop-img/${i.photo}`} alt={`Photo of ${i.title}`} loading='lazy' class='mb-3 aspect-square w-full rounded object-cover' />}
+                <h3 class='font-semibold leading-snug'>{i.title}</h3>
+                <p class='text-sm text-mist'>{i.platform} · {i.condition}</p>
+                {(i as any).note && <p class='mt-1 text-sm'>{(i as any).note}</p>}
+                <div class='mt-auto flex items-end justify-between pt-4'>
+                  <div>
+                    <div class='text-2xl font-bold text-bolt'>{money(i.price)}</div>
+                    <div class='text-xs text-mist'>+ {money(i.shipping)} postage</div>
+                    {i.marketValue && i.marketValue > i.price && (
+                      <div class='text-xs text-mist'>Market ~{money(Math.round(i.marketValue))} ({(i as any).marketSource || 'PriceCharting'})</div>
+                    )}
+                  </div>
+                  <button class='buy rounded bg-bolt px-4 py-2 font-semibold text-storm-950 disabled:opacity-40' data-sku={i.sku}>Buy</button>
+                </div>
+                <p class='state mt-2 hidden text-sm text-mist'></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {bundles.length > 0 && (
+        <section class='mb-12'>
+          <h2 class='mb-1 text-xl font-semibold'>Bundles</h2>
+          <p class='mb-4 text-sm text-mist'>Cheaper things sold together. Everything listed is included.</p>
+          <ul class='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+            {bundles.map((b) => (
+              <li class='listing flex flex-col rounded-lg bg-storm-900 p-4' data-sku={b.sku}>
+                <h3 class='font-semibold'>{b.title}</h3>
+                <details class='mt-1 text-sm text-mist'>
+                  <summary class='cursor-pointer'>What's included ({b.items.length})</summary>
+                  <ul class='mt-2 list-disc pl-5'>{b.items.map((t) => <li>{t}</li>)}</ul>
+                </details>
+                <div class='mt-auto flex items-end justify-between pt-4'>
+                  <div>
+                    <div class='text-2xl font-bold text-bolt'>{money(b.price)}</div>
+                    <div class='text-xs text-mist'>+ {money(b.shipping)} postage</div>
+                  </div>
+                  <button class='buy rounded bg-bolt px-4 py-2 font-semibold text-storm-950 disabled:opacity-40' data-sku={b.sku}>Buy</button>
+                </div>
+                <p class='state mt-2 hidden text-sm text-mist'></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </section>
+
+    <dialog id='checkout' class='w-[min(92vw,420px)] rounded-lg bg-storm-900 p-5 text-ink backdrop:bg-black/70'>
+      <h2 id='co-title' class='font-semibold'></h2>
+      <p id='co-total' class='mb-4 mt-1 text-sm text-mist'></p>
+      <div id='paypal-buttons'></div>
+      <p id='co-msg' class='mt-3 text-sm'></p>
+      <button id='co-close' class='mt-4 text-sm text-mist underline'>Close</button>
+    </dialog>
+
+    <script is:inline data-astro-rerun define:vars={{ listings }}>
+      const bySku = Object.fromEntries(listings.map((l) => [l.sku, l]));
+      const dlg = document.getElementById('checkout');
+      const msg = document.getElementById('co-msg');
+      const fmt = (n) => '$' + Number(n).toFixed(2);
+
+      async function refreshStatus() {
+        try {
+          const s = await (await fetch('/api/shop/status', { cache: 'no-store' })).json();
+          document.querySelectorAll('.listing').forEach((el) => {
+            const sku = el.dataset.sku;
+            const btn = el.querySelector('.buy');
+            const state = el.querySelector('.state');
+            const sold = s.sold.includes(sku);
+            const held = !sold && s.held.includes(sku);
+            btn.disabled = sold || held;
+            btn.textContent = sold ? 'Sold' : 'Buy';
+            state.classList.toggle('hidden', !held);
+            state.textContent = held ? 'Someone is checking out with this right now.' : '';
+            el.classList.toggle('opacity-50', sold);
+          });
+        } catch (e) { /* page still works; the server refuses sold items anyway */ }
+      }
+
+      let sdk;
+      let pending = null;   // { sku, id } while a PayPal order is open but not paid
+      function release() {
+        if (!pending) return;
+        const body = JSON.stringify({ sku: pending.sku, orderId: pending.id });
+        pending = null;
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/shop/release', new Blob([body], { type: 'application/json' }));
+        else fetch('/api/shop/release', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true });
+        setTimeout(refreshStatus, 800);
+      }
+      async function clientId() {
+        try { return (await (await fetch('/api/shop/config', { cache: 'no-store' })).json()).paypalClientId || ''; }
+        catch (e) { return ''; }
+      }
+      function loadPaypal() {
+        sdk ||= clientId().then((id) => id ? new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(id) + '&currency=USD&intent=capture&components=buttons';
+          s.onload = () => resolve(window.paypal);
+          s.onerror = () => reject(new Error('Could not load PayPal. Check your connection or ad blocker.'));
+          document.head.appendChild(s);
+        }) : Promise.reject(new Error('Checkout opens soon.')));
+        sdk.catch(() => { sdk = null; });   // allow a retry
+        return sdk;
+      }
+
+      async function openCheckout(sku) {
+        const l = bySku[sku];
+        document.getElementById('co-title').textContent = l.title;
+        document.getElementById('co-total').textContent = fmt(l.price) + ' + ' + fmt(l.shipping) + ' postage = ' + fmt(l.price + l.shipping);
+        msg.textContent = '';
+        const box = document.getElementById('paypal-buttons');
+        box.innerHTML = '';
+        dlg.showModal();
+        try {
+          const paypal = await loadPaypal();
+          await paypal.Buttons({
+            createOrder: async () => {
+              const r = await fetch('/api/shop/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sku }) });
+              const j = await r.json();
+              if (!r.ok) throw new Error(j.error || 'Could not start checkout');
+              pending = { sku, id: j.id };
+              return j.id;
+            },
+            onApprove: async (data) => {
+              pending = null;
+              msg.textContent = 'Finishing your payment…';
+              const r = await fetch('/api/shop/capture', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ orderId: data.orderID }) });
+              const j = await r.json();
+              if (r.ok) { box.innerHTML = ''; msg.textContent = '✅ Paid! Thank you. You will get tracking from PayPal once it ships.'; }
+              else msg.textContent = '⚠️ ' + (j.error || 'Payment did not go through.');
+              refreshStatus();
+            },
+            onCancel: () => { release(); msg.textContent = 'Checkout cancelled. Nothing was charged.'; },
+            onError: (err) => { release(); msg.textContent = '⚠️ ' + (err && err.message ? err.message : 'Checkout failed. Please try again.'); refreshStatus(); },
+          }).render(box);
+        } catch (e) { msg.textContent = e.message; }
+      }
+
+      document.querySelectorAll('.buy').forEach((b) => b.addEventListener('click', () => openCheckout(b.dataset.sku)));
+      document.getElementById('co-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('close', release);            // closed the window without paying
+      window.addEventListener('pagehide', release);      // left the page without paying
+      refreshStatus();
+      clearInterval(window.__firesaleTimer);
+      window.__firesaleTimer = setInterval(() => { if (document.getElementById('checkout')) refreshStatus(); else clearInterval(window.__firesaleTimer); }, 30000);
+    </script>
+</Base>

@@ -3,8 +3,8 @@
     // Enable top-level await, and other modern ESM features.
     "target": "ESNext",
     "module": "ESNext",
-    // Enable node-style module resolution, for things like npm package imports.
-    "moduleResolution": "node",
+    // Bundler-style module resolution (Astro 7 types need it).
+    "moduleResolution": "bundler",
     // Enable JSON imports.
     "resolveJsonModule": true,
 
