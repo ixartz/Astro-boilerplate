@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-06T19:22:44.023Z",
+  "generatedAt": "2026-12-06T19:32:05.702Z",
   "currency": "USD",
   "postageMethod": "USPS Ground Advantage (estimated by weight)",
+  "seller": {
+    "name": "David Hale",
+    "about": "/about",
+    "email": null,
+    "returns": "Returns only if the item isn’t as described: full refund once it’s back.",
+    "shipsWithin": "2 business days"
+  },
   "items": [
     {
       "sku": "i_4bbc22a960e4",
@@ -11,6 +18,8 @@
       "condition": "Complete in box",
       "price": 66,
       "marketValue": 72.98,
+      "marketSource": "PriceCharting",
+      "note": "",
       "photo": null,
       "weightOz": 8,
       "shipping": 6
