@@ -17,6 +17,6 @@
 
 # Firesale shop page and its API: keep them out of search engines.
 [[headers]]
-  for = "/shop-*"
+  for = "/shop*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
