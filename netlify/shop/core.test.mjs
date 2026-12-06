@@ -73,7 +73,7 @@ test('capture: verified, recorded once, item hidden, David alerted with the addr
   assert.equal(r.status, 200);
   const st = await status({ store, now });
   assert.deepEqual(st.sold, ['i_aaaaaaaaaaaa']);
-  assert.deepEqual(st.recent, [{ title: 'Metroid Prime Remastered (Nintendo Switch)', price: 28, at: new Date(now()).toISOString().slice(0, 10) }]);
+  assert.equal(st.recent, undefined);           // sold titles/prices aren't public
   assert.ok(!JSON.stringify(st).includes('ORDER'));
   assert.match(alerts[0], /SOLD/);
   assert.match(alerts[0], /1 Main St/);

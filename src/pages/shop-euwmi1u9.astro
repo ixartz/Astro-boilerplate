@@ -88,11 +88,6 @@ const listings = [
           </ul>
         </section>
       )}
-      <section id='recently-sold' class='mb-12 hidden'>
-        <h2 class='mb-3 text-xl font-semibold'>Recently sold</h2>
-        <ul id='recent-list' class='space-y-1 text-sm text-mist'></ul>
-      </section>
-
       <section class='mb-4 rounded-lg bg-storm-900 p-5 text-sm'>
         <h2 class='mb-3 text-lg font-semibold'>How it works</h2>
         <ul class='list-disc space-y-1 pl-5 text-mist'>
@@ -134,14 +129,6 @@ const listings = [
             state.textContent = held ? 'Someone is checking out with this right now.' : '';
             el.classList.toggle('opacity-50', sold);
           });
-          const recent = s.recent || [];
-          const box = document.getElementById('recently-sold');
-          if (box) {
-            box.classList.toggle('hidden', recent.length === 0);
-            document.getElementById('recent-list').innerHTML = recent.map((r) =>
-              '<li>' + String(r.title).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]) +
-              ' · ' + fmt(r.price) + ' · ' + r.at + '</li>').join('');
-          }
         } catch (e) { /* page still works; the server refuses sold items anyway */ }
       }
 
