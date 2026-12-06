@@ -15,7 +15,7 @@ const Footer = () => (
         © {new Date().getFullYear()} {AppConfig.author}
         {/* Discreet link to the Firesale shop (the page itself is noindex). */}
         <a
-          href="/shop-euwmi1u9"
+          href="/shop"
           rel="nofollow"
           className="ml-3 text-xs text-mist/50 transition-colors hover:text-bolt"
         >
