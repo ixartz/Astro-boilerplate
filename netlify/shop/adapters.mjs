@@ -13,7 +13,9 @@ export const now = () => Date.now();
 const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? '');
 
 export function blobStore() {
-  const s = getStore({ name: 'firesale-shop', consistency: 'strong' });
+  // Sandbox and live keep separate records, so test purchases never mark real items sold.
+  const mode = env('PAYPAL_ENV') === 'live' ? 'live' : 'sandbox';
+  const s = getStore({ name: `firesale-shop-${mode}`, consistency: 'strong' });
   return {
     get: (key) => s.get(key, { type: 'json' }),
     set: (key, value) => s.setJSON(key, value),
