@@ -1,7 +1,20 @@
 {
-  "generatedAt": null,
+  "generatedAt": "2026-12-06T18:45:00.000Z",
   "currency": "USD",
   "postageMethod": "USPS Ground Advantage (estimated by weight)",
-  "items": [],
+  "items": [
+    {
+      "sku": "i_000000000001",
+      "kind": "game",
+      "title": "TEST ITEM (sandbox, not for sale)",
+      "platform": "Nintendo Switch",
+      "condition": "Complete in box",
+      "price": 1,
+      "marketValue": 1,
+      "photo": null,
+      "weightOz": 8,
+      "shipping": 1
+    }
+  ],
   "bundles": []
 }
