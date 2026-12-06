@@ -1,5 +1,5 @@
 ---
-import type { IFrontmatter } from 'astro-boilerplate-components';
+import type { IFrontmatter, MarkdownInstance } from 'astro-boilerplate-components';
 
 import { Hero } from '@/partials/Hero';
 import { PostList } from '@/partials/PostList';
@@ -10,7 +10,7 @@ import Base from '@/templates/Base.astro';
 import { AppConfig } from '@/utils/AppConfig';
 import { sortByDate } from '@/utils/Posts';
 
-const allPosts = await Astro.glob<IFrontmatter>('./blog/*.md');
+const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true })) as MarkdownInstance<IFrontmatter>[];
 const recentPosts = sortByDate(allPosts).slice(0, 3);
 const { title, description } = AppConfig;
 ---

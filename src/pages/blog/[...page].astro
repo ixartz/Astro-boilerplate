@@ -1,6 +1,7 @@
 ---
 import type {
   FrontmatterPage,
+  MarkdownInstance,
   IFrontmatter,
 } from 'astro-boilerplate-components';
 
@@ -14,7 +15,7 @@ type GetStaticPaths = {
 }; // Overrides `GetStaticPathsOptions` types from Astro
 
 export async function getStaticPaths({ paginate }: GetStaticPaths) {
-  const allPosts = await Astro.glob<IFrontmatter>('./*.md');
+  const allPosts = Object.values(import.meta.glob('./*.md', { eager: true })) as MarkdownInstance<IFrontmatter>[];
   const sortedPosts = sortByDate(allPosts);
 
   // Return a paginated collection of paths for all posts

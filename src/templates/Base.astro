@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import ClientRouter from 'astro/components/ClientRouter.astro';
 
 import { Footer } from '@/partials/Footer';
 import { Navbar } from '@/partials/Navbar';
@@ -45,7 +45,7 @@ const image = new URL('/images/profile_pic.jpeg', Astro.site).href;
     <link rel='icon' type='image/png' sizes='192x192' href='/favicon.png' />
     <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
     <slot name='head' />
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body class='bg-storm-950 text-ink antialiased print:bg-white print:text-black'>
     <a
