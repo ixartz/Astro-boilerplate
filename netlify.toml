@@ -14,7 +14,8 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     # PayPal origins are allowed for the unlisted shop page's checkout; no other page loads PayPal.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.paypal.com https://*.paypal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com; font-src 'self'; connect-src 'self' https://*.paypal.com; frame-src https://*.paypal.com; frame-ancestors 'none'"
+    # app.netlify.com is Netlify's toolbar on deploy previews (it never appears on the live site).
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.paypal.com https://*.paypal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com; font-src 'self'; connect-src 'self' https://*.paypal.com; frame-src https://*.paypal.com https://app.netlify.com; frame-ancestors 'none'"
 
 # Firesale shop page and its API: keep them out of search engines.
 [[headers]]
