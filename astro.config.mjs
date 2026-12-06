@@ -19,7 +19,7 @@ export default defineConfig({
   integrations: [
     react(),
     tailwind({}),
-    sitemap(),
+    sitemap({ filter: (page) => !/\/shop-[a-z0-9]+\/?$/.test(page) }),  // the shop page is unlisted
     robotsTxt(),
   ],
 });
