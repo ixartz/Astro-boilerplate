@@ -1,7 +1,7 @@
 // node --test netlify/shop/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createOrder, captureOrder, status, soldFeed, findListing, HOLD_MS } from './core.mjs';
+import { createOrder, captureOrder, status, soldFeed, findListing, releaseHold, HOLD_MS } from './core.mjs';
 
 const catalog = {
   items: [{ sku: 'i_aaaaaaaaaaaa', title: 'Metroid Prime Remastered', platform: 'Nintendo Switch', condition: 'Complete in box', price: 28, shipping: 6 }],
@@ -106,4 +106,14 @@ test('someone else holding the item blocks a stale order from capturing', async 
   await createOrder({ sku: 'b_bbbbbbbbbbbb', catalog, store, paypal, now });          // second buyer, fresh hold
   const r = await captureOrder({ orderId: first.body.id, catalog, store, paypal, notify: async () => {}, now });
   assert.equal(r.status, 409);
+});
+
+test('cancel releases the hold right away, but only for the order that holds it', async () => {
+  const store = memStore(), paypal = fakePaypal(), now = clock();
+  const { body } = await createOrder({ sku: 'i_aaaaaaaaaaaa', catalog, store, paypal, now });
+  await releaseHold({ sku: 'i_aaaaaaaaaaaa', orderId: 'SOMEONEELSE1', store });
+  assert.deepEqual((await status({ store, now })).held, ['i_aaaaaaaaaaaa']);
+  await releaseHold({ sku: 'i_aaaaaaaaaaaa', orderId: body.id, store });
+  assert.deepEqual((await status({ store, now })).held, []);
+  assert.equal((await createOrder({ sku: 'i_aaaaaaaaaaaa', catalog, store, paypal, now })).status, 200);
 });

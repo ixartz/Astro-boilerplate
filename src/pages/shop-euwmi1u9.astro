@@ -122,6 +122,15 @@ const listings = [
       }
 
       let sdk;
+      let pending = null;   // { sku, id } while a PayPal order is open but not paid
+      function release() {
+        if (!pending) return;
+        const body = JSON.stringify({ sku: pending.sku, orderId: pending.id });
+        pending = null;
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/shop/release', new Blob([body], { type: 'application/json' }));
+        else fetch('/api/shop/release', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true });
+        setTimeout(refreshStatus, 800);
+      }
       async function clientId() {
         if (paypalClientId) return paypalClientId;
         try { return (await (await fetch('/api/shop/config', { cache: 'no-store' })).json()).paypalClientId || ''; }
@@ -154,9 +163,11 @@ const listings = [
               const r = await fetch('/api/shop/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sku }) });
               const j = await r.json();
               if (!r.ok) throw new Error(j.error || 'Could not start checkout');
+              pending = { sku, id: j.id };
               return j.id;
             },
             onApprove: async (data) => {
+              pending = null;
               msg.textContent = 'Finishing your payment…';
               const r = await fetch('/api/shop/capture', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ orderId: data.orderID }) });
               const j = await r.json();
@@ -164,13 +175,16 @@ const listings = [
               else msg.textContent = '⚠️ ' + (j.error || 'Payment did not go through.');
               refreshStatus();
             },
-            onError: (err) => { msg.textContent = '⚠️ ' + (err && err.message ? err.message : 'Checkout failed. Please try again.'); refreshStatus(); },
+            onCancel: () => { release(); msg.textContent = 'Checkout cancelled. Nothing was charged.'; },
+            onError: (err) => { release(); msg.textContent = '⚠️ ' + (err && err.message ? err.message : 'Checkout failed. Please try again.'); refreshStatus(); },
           }).render(box);
         } catch (e) { msg.textContent = e.message; }
       }
 
       document.querySelectorAll('.buy').forEach((b) => b.addEventListener('click', () => openCheckout(b.dataset.sku)));
       document.getElementById('co-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('close', release);            // closed the window without paying
+      window.addEventListener('pagehide', release);      // left the page without paying
       refreshStatus();
       setInterval(refreshStatus, 30000);
     </script>

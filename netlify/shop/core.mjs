@@ -135,6 +135,17 @@ export async function captureOrder({ orderId, catalog, store, paypal, notify, no
   return { status: 200, body: { ok: true } };
 }
 
+/**
+ * Buyer cancelled or closed checkout: free the item now instead of in 15 minutes.
+ * Only the order that placed the hold can release it (the order id is the proof).
+ */
+export async function releaseHold({ sku, orderId, store }) {
+  if (typeof sku !== 'string' || !/^[ib]_[0-9a-f]{12}$/.test(sku) || typeof orderId !== 'string') return { status: 400, body: { error: 'bad request' } };
+  const h = await store.get(`hold/${sku}`);
+  if (h && h.orderId === orderId) await store.delete(`hold/${sku}`);
+  return { status: 200, body: { ok: true } };
+}
+
 /** Feed Firesale polls (with the shared secret) to mark items sold. */
 export async function soldFeed({ store }) {
   const entries = await store.entries('sold/');

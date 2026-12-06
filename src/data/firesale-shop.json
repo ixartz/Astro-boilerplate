@@ -4,9 +4,9 @@
   "postageMethod": "USPS Ground Advantage (estimated by weight)",
   "items": [
     {
-      "sku": "i_000000000002",
+      "sku": "i_000000000003",
       "kind": "game",
-      "title": "TEST ITEM 2 (sandbox, not for sale)",
+      "title": "TEST ITEM 3 (sandbox, not for sale)",
       "platform": "Nintendo Switch",
       "condition": "Complete in box",
       "price": 1,
