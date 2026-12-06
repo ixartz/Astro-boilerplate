@@ -11,10 +11,11 @@ import catalog from '../../src/data/firesale-shop.json' with { type: 'json' };
 export { catalog };
 export const now = () => Date.now();
 const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? '');
+const isLive = () => env('PAYPAL_ENV').trim().toLowerCase() === 'live';
 
 export function blobStore() {
   // Sandbox and live keep separate records, so test purchases never mark real items sold.
-  const mode = env('PAYPAL_ENV') === 'live' ? 'live' : 'sandbox';
+  const mode = isLive() ? 'live' : 'sandbox';
   const s = getStore({ name: `firesale-shop-${mode}`, consistency: 'strong' });
   return {
     get: (key) => s.get(key, { type: 'json' }),
@@ -29,7 +30,7 @@ export function blobStore() {
   };
 }
 
-const PAYPAL_API = () => (env('PAYPAL_ENV') === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com');
+const PAYPAL_API = () => (isLive() ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com');
 
 async function paypalToken() {
   const id = env('PAYPAL_CLIENT_ID'), secret = env('PAYPAL_CLIENT_SECRET');
@@ -58,7 +59,7 @@ async function pp(method, path, body, { requestId } = {}) {
 /** Logs in to PayPal and nothing else: proves the keys work without creating an order. */
 export async function paypalCheck() {
   await paypalToken();
-  return { paypalEnv: env('PAYPAL_ENV') === 'live' ? 'live' : 'sandbox', auth: 'ok' };
+  return { paypalEnv: isLive() ? 'live' : 'sandbox', auth: 'ok' };
 }
 
 export const paypal = {
