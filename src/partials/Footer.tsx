@@ -19,7 +19,7 @@ const Footer = () => (
           rel="nofollow"
           className="ml-3 text-xs text-mist/50 transition-colors hover:text-bolt"
         >
-          buy my stuff
+          shop my stuff
         </a>
       </p>
       <ul className="flex gap-6">
