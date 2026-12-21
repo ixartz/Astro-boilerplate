@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: Ship Your AI Workflow Like a Product
 description: The gap between "experimenting with AI" and "using AI" is simpler than you think. A six-step cheat sheet.
 pubDate: 2026-12-08T12:00:00.000Z
+skill:
+  name: workflow-mvp
+  when: 'I want to automate or speed up a recurring task with AI, or I am about to build tooling, integrations or agents for a workflow I have not run yet.'
+  brief: 'Coach me through the six steps in order: audit the last five days, map the current process, prompt with real inputs, extract a reusable recipe, use it three times unchanged, then add automation only for limits I have actually hit. Use the two prompts from the post as written. Push back if I try to add tools or polish before three real uses, and check the four graduation criteria before calling it a workflow.'
 ---
 
 **TL;DR** — Stop tinkering. Here's the whole thing in 30 minutes:

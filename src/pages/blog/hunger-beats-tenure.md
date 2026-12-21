@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: Hunger Beats Tenure. Tenure Still Has a Job.
 description: Felix Rieseberg wrote the best advice I have read for engineers without status. This is the reply from the other side of the table, for those of us who have been around a while.
 pubDate: 2026-12-21T18:00:00.000Z
+skill:
+  name: audit-your-impossibles
+  when: 'I am about to say something cannot be done, is too expensive or was already tried, or I am reviewing a newer teammate''s bold idea or prototype.'
+  brief: 'Challenge my assumption before I veto. Ask when I last checked the constraint and whether it is real or folklore, and re-estimate the cost given that agents can now do the building. If the constraint is real, help me rewrite it as a requirement the idea has to meet, not a no. If the idea is good, help me plan how to carry it into the room where it gets approved. Keep the five actions from the post as the checklist.'
 ---
 
 Felix Rieseberg wrote a post called [Hunger beats tenure: Advice for junior engineers](https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/) and I love it completely.

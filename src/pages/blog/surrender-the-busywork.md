@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: Surrender the Busywork. Keep the Thinking.
 description: Cognitive surrender is real. The fix is not to stop handing work to AI, it is to agree on which work.
 pubDate: 2026-11-11T18:00:00.000Z
+skill:
+  name: keep-the-thinking
+  when: 'You are doing work for me that I will approve, such as a change, a review or a bug fix, or my team is deciding what to hand to agents.'
+  brief: 'Sort the task first: busywork I am happy never to understand in detail, or thinking I must be able to explain. For thinking work, do not let me approve what I cannot explain: have me state the decision in my own words before you continue. Always follow the four guardrails: a person makes the final call, every claim quotes its evidence, changes stay small enough to read, and you use only the access the job needs. For a team, run the three questions from the post and write the answers down.'
 ---
 
 Addy Osmani wrote a post called [Cognitive Surrender](https://addyosmani.com/blog/cognitive-surrender/) and I have not stopped thinking about it.

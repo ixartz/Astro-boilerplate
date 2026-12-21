@@ -5,6 +5,10 @@ description: A CLI tool to bring your GitHub contribution graph with you when yo
 pubDate: 2026-03-07T12:00:00.000Z
 imgSrc: '/assets/images/git-greener-cover.png'
 imgAlt: 'git-greener CLI tool'
+skill:
+  name: carry-contribution-history
+  when: 'I am leaving a job, switching or merging GitHub accounts, or changing git hosts, and want my contribution graph to come with me.'
+  brief: 'Run git-greener for me: extract commit metadata from the source repository, filtered to my own commits, then replay it into the target repository. Always do the dry run first and show me the result before anything is passed --execute. Offer --redact for sensitive codebases, and remind me to check my employer''s policy on commit metadata before replaying.'
 ---
 
 I built [git-greener](https://github.com/dmhalejr/greener) to solve a problem most developers have faced at least once: you leave a job, switch GitHub accounts, or consolidate profiles, and suddenly years of contribution history just... disappears.

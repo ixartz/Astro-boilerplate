@@ -81,6 +81,51 @@ const image = new URL('/images/profile_pic.jpeg', Astro.site).href;
     );
     items.forEach((item) => observer.observe(item));
   });
+
+  // Copy buttons: any element with data-copy puts that text on the clipboard.
+  // One listener on the document keeps working across page navigations.
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers and non-secure pages have no clipboard API.
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const copied = document.execCommand('copy');
+      area.remove();
+      return copied;
+    }
+  };
+
+  const copyTimers = new WeakMap<HTMLElement, number>();
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLElement>(
+      '[data-copy]'
+    );
+    if (!button) return;
+
+    const copied = await copyText(button.dataset.copy ?? '');
+    const text = button.querySelector('[data-copy-text]') ?? button;
+    text.textContent = copied
+      ? button.dataset.copyDone ?? 'Copied'
+      : 'Copy failed';
+    button.toggleAttribute('data-copied', copied);
+
+    window.clearTimeout(copyTimers.get(button));
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        text.textContent = button.dataset.copyLabel ?? '';
+        button.removeAttribute('data-copied');
+      }, 2500)
+    );
+  });
 </script>
 
 <style is:global>

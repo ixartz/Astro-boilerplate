@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: Jest Mock UserAgent
 description: How to mock global.navigator.userAgent in Jest for testing browser-specific behavior.
 pubDate: 2019-12-21T22:12:03.284Z
+skill:
+  name: jest-mock-user-agent
+  when: 'A Jest test needs to behave as a particular browser or device, or the code under test reads `navigator.userAgent`.'
+  brief: 'Make `navigator.userAgent` writable in tests: add the `Object.defineProperty` getter and setter from the post to a Jest setup file, register that file under `setupFiles`, then set the user agent inside each test. Reuse my existing setup file if there is one, and restore the original value between tests.'
 ---
 
 How does one mock `global.navigator.userAgent` for use inside Jest? <br /> Let's get to it!

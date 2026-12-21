@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: Jest Custom Reporter
 description: How to create custom Jest reporters for enhanced test traceability and integration with tools like Sauce Labs.
 pubDate: 2019-02-25T22:12:03.284Z
+skill:
+  name: jest-custom-reporter
+  when: 'I need something to happen before, during or after a Jest test run, such as sending results to another service.'
+  brief: 'Scaffold a typed custom Jest reporter class with the lifecycle hooks the job needs (`onTestStart`, `onTestResult`, `onRunComplete`), put the action in the right hook, and register it in the `reporters` array of my Jest configuration. Check the hook signatures against the Jest version in my project, because the post dates from 2019.'
 ---
 
 In this blog post we will dive into handling custom actions before, during, or after your test runs in Jest.

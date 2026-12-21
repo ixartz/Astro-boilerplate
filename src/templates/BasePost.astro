@@ -1,20 +1,31 @@
 ---
-import type { IFrontmatter } from 'astro-boilerplate-components';
-
 import { BlogPost } from '@/partials/BlogPost';
 import Base from '@/templates/Base.astro';
 import { AppConfig } from '@/utils/AppConfig';
+import { buildSkillPrompt, type IPostFrontmatter } from '@/utils/Skill';
 
 export interface Props {
-  content: IFrontmatter;
+  content: IPostFrontmatter;
+  rawContent: () => string;
 }
 
-const { content } = Astro.props as Props;
+const { content, rawContent } = Astro.props as Props;
 const title = `${content.title} - ${AppConfig.site_name}`;
+
+// Posts describe their own skill in frontmatter; the rest is the same for all.
+const skillPrompt =
+  content.skill &&
+  buildSkillPrompt({
+    title: content.title,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    author: AppConfig.author,
+    skill: content.skill,
+    body: rawContent(),
+  });
 ---
 
 <Base head={{ title, description: content.description }}>
-  <BlogPost frontmatter={content}>
+  <BlogPost frontmatter={content} skillPrompt={skillPrompt}>
     <slot></slot>
   </BlogPost>
 

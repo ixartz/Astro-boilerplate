@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: Introducing health-types
 description: TypeScript types for HL7 FHIR, generated from HL7's own definitions and faithful to the specification.
 pubDate: 2026-11-11T12:00:00.000Z
+skill:
+  name: fhir-types
+  when: 'I am writing or reviewing TypeScript that handles HL7 FHIR resources.'
+  brief: 'Type FHIR resources with the health-types package. Install it as a dev dependency, import each type with `import type` from `health-types/<VERSION>/<TypeName>`, ask me which FHIR release I target if the code does not say, and narrow on `resourceType` when handling `ResourceList`. Do not present the types as validation: say what they do not cover and point me to a validator when I need one.'
 ---
 
 I built [health-types](https://github.com/dmhalejr/health-types) to solve a problem anyone writing FHIR in TypeScript runs into sooner or later: the types you can generate from HL7's JSON Schema compile happily against resources the specification says are invalid.

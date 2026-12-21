@@ -3,6 +3,10 @@ layout: '@/templates/BasePost.astro'
 title: The Spec Is the Job Now
 description: Agentic development does not remove engineering discipline. It moves it earlier. A new paper formalizes what a lot of us have been learning the hard way.
 pubDate: 2026-11-15T12:00:00.000Z
+skill:
+  name: spec-review
+  when: 'I am about to hand a ticket, spec or task description to a coding agent, or I am reviewing one someone else wrote.'
+  brief: 'Review the spec the way you would review code, before any code is written. List what is ambiguous, contradictory or missing, and for each gap say which interpretation an agent would most likely pick. Make me name the edge cases the agent will get wrong, and say the work is not ready to hand off if I cannot. Keep building and release approval separate: a person signs off. When agent-built work needs correcting, record whether the spec caused it, so I can track my repair rate.'
 ---
 
 There is a paper on arXiv I found this week that said out loud what I have been trying to explain to people for the past year.
